@@ -24,6 +24,30 @@
           "value": "该不等式约束固定峰值顺序的排列在相邻尺寸上的计数，也涵盖给定的峰值字尚未出现的尺寸。"
         }
       },
+      "review": {
+        "boundary_cases": "Unattainable words yield zero counts. The frozen target tests the first positive triple and every later triple. The empty word gives counts 1, 1, 2 at sizes 0, 1, 2 and explains the separate zero-size refutation.",
+        "correspondence": {
+          "conclusion": "For every such word and every center m at least two, the two neighboring counts multiply to at most the square of the middle count.",
+          "correspondence": "All consecutive triples of the sequence a₁, a₂, … are tested by the natural center bound 2 ≤ m. Each permutation contributes once precisely when its ordered pinnacle list equals the prescribed word.",
+          "definitions": "The target represents permutations by Equiv.Perm (Fin n). Increasing position order, strict adjacent comparisons, the one-based label shift, and cardinality of the exact list fiber realize the source count.",
+          "hypotheses": "The word is fixed, finite, and has pairwise distinct positive labels. The selected interpretation begins at size one and includes the empty word.",
+          "reviewer": "site-review-2Chz8ktTiuoi2_MOEwrOnVI-ojJShVyNa9G0dZPUyhI",
+          "scope": "The positive-size convention is explicit in the frozen statement. Section 1 equation (1) uses a₀ for its general definition. With the empty word allowed at size zero there is a separate negative answer, and with nonempty words the zero-size convention has a positive answer.",
+          "source_statement": "Section 8.2 of arXiv:2408.02782v2 defines Pinₙ(σ) and pinₙ(σ) on printed page 34. Question 8.6(b) asks on page 35 if the latter sequence is log-concave."
+        },
+        "dependencies": "The target uses Mathlib permutation and cardinality definitions. The proof was verified on the exact frozen Target.lean with Lean 4.35.0 and the fixed Mathlib revision. Its axiom closure is propext, Classical.choice, Quot.sound.",
+        "domains": "Natural sizes and centers model the stated positive integers. Fin n models the finite positions and values. List ℕ with Nodup and positive members models the paper’s word.",
+        "evidence": {
+          "audit_sha256": "3efa1eeeaa5199a458b863e8ce281fd1f75a9072d0d12dc68e300e3cccb373fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab3f2969e218fc30bb63859b345691447a7107fb65b011ba6edf0419dd2e669f"
+        },
+        "nonvacuity": "The empty word qualifies and is attained at every positive size. The word [3] qualifies and is attained at size three.",
+        "preparer": "site-publication-a2911b5e39c5bb3d9f36bc927843432d7a7cebbd",
+        "reviewer": "site-review-2Chz8ktTiuoi2_MOEwrOnVI-ojJShVyNa9G0dZPUyhI",
+        "source_sha256": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f",
+        "target_digest": "9902d3c2d12a60ca7b26e38a22cc87032a557ef6f370595afbe1ec016f6ace98"
+      },
       "source": {
         "authors": [
           "Jinting Liang",
@@ -35,7 +59,7 @@
         "revision": "a2911b5e39c5bb3d9f36bc927843432d7a7cebbd",
         "sha256": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9902d3c2d12a60ca7b26e38a22cc87032a557ef6f370595afbe1ec016f6ace98"
     }
   }
