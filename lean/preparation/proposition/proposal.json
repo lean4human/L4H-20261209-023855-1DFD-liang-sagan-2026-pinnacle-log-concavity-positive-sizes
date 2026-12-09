@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. A pinnacle of $\\pi\\in S_n$ is the value $\\pi_j$ at an internal position $1<j<n$ with $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$.",
+      "id": "internal-pinnacle",
+      "lean_fragment": "∃ l r : Fin n, l.val + 1 = j.val ∧ j.val + 1 = r.val ∧ π l < π j ∧ π r < π j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a finite word $\\sigma$ of pairwise distinct positive integers, allowing the empty word. Let $a_n$ be the number of permutations in $S_n$ whose pinnacle values, read from left to right, form exactly $\\sigma$.",
+      "id": "fixed-word-count",
+      "lean_fragment": "Nat.card {π : Equiv.Perm (Fin n) // (LiangSaganQ86b.pinnacleWord π).map\n    (fun v => v.val + 1) = σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $(a_n)_{n\\ge 1}$ log-concave for every such $\\sigma$? Equivalently, does\n$$\na_{m-1}a_{m+1}\\le a_m^2\n$$\nhold for every integer $m\\ge 2$?",
+      "id": "positive-size-inequality",
+      "lean_fragment": "∀ σ : List ℕ, σ.Nodup → (∀ a ∈ σ, 0 < a) →\n    ∀ m : ℕ, 2 ≤ m →\n      LiangSaganQ86b.pin (m - 1) σ * LiangSaganQ86b.pin (m + 1) σ ≤\n        LiangSaganQ86b.pin m σ ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a2911b5e39c5bb3d9f36bc927843432d7a7cebbd",
+  "reading": {
+    "en": {
+      "contribution": "This entry registers the positive-size interpretation, including the empty word and all zero counts from unattainable words.",
+      "credit": "Jinting Liang and Bruce E. Sagan pose the question in arXiv:2408.02782v2, Section 8.2, Question 8.6(b), with the definition on page 34 and part (b) on page 35. The same question appears as Question 8.7(b) on page 33 of the 2024 v1. Rusu and Tenner study admissible pinnacle orders. The fixed TrureTuring declaration positive_logConcave proves the positive-size interpretation.",
+      "motivation": "Liang and Sagan ask whether the counts of permutations with a fixed ordered pinnacle word are log-concave as size varies.",
+      "statement": "For a positive integer $n$, let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. A pinnacle of $\\pi\\in S_n$ is the value $\\pi_j$ at an internal position $1<j<n$ with $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$.\n\nFix a finite word $\\sigma$ of pairwise distinct positive integers, allowing the empty word. Let $a_n$ be the number of permutations in $S_n$ whose pinnacle values, read from left to right, form exactly $\\sigma$.\n\nIs $(a_n)_{n\\ge 1}$ log-concave for every such $\\sigma$? Equivalently, does\n$$\na_{m-1}a_{m+1}\\le a_m^2\n$$\nhold for every integer $m\\ge 2$?",
+      "title": "Liang–Sagan Question 8.6(b) on log-concavity of ordered pinnacle counts for positive sizes"
+    },
+    "zh": {
+      "contribution": "本条登记从尺寸一开始的解释，涵盖空字以及无法实现的字对应的零计数。",
+      "credit": "Jinting Liang 与 Bruce E. Sagan 在 arXiv:2408.02782v2 第 8.2 节问题 8.6(b) 提出该问题，定义与提问分别见第 34、35 页。2024 年 v1 第 33 页的问题 8.7(b) 已有同一提问。Rusu 与 Tenner 研究过可实现的有序峰值。固定 TrureTuring 声明 positive_logConcave 给出正尺寸解释的证明。",
+      "motivation": "Liang 与 Sagan 询问固定有序峰值字的排列计数是否随尺寸构成对数凹数列。",
+      "statement": "对正整数 $n$，令 $S_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 的全排列集合。若 $1<j<n$ 且 $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$，则称 $\\pi\\in S_n$ 在位置 $j$ 的值 $\\pi_j$ 为一个峰值。\n\n固定一个由互异正整数组成的有限字 $\\sigma$，允许取空字。令 $a_n$ 为 $S_n$ 中从左到右读出的峰值恰好组成 $\\sigma$ 的排列数。\n\n对每个这样的 $\\sigma$，数列 $(a_n)_{n\\ge 1}$ 是否对数凹？等价地，对每个整数 $m\\ge 2$，是否有\n$$\na_{m-1}a_{m+1}\\le a_m^2\n$$\n成立？",
+      "title": "Liang–Sagan 问题 8.6(b) 中正尺寸有序峰值计数的对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023855-1DFD-liang-sagan-2026-pinnacle-log-concavity-positive-sizes",
+  "review_scope": {
+    "boundary_cases": "Unattainable words yield zero counts. The frozen target tests the first positive triple and every later triple. The empty word gives counts 1, 1, 2 at sizes 0, 1, 2 and explains the separate zero-size refutation.",
+    "correspondence": {
+      "conclusion": "For every such word and every center m at least two, the two neighboring counts multiply to at most the square of the middle count.",
+      "correspondence": "All consecutive triples of the sequence a₁, a₂, … are tested by the natural center bound 2 ≤ m. Each permutation contributes once precisely when its ordered pinnacle list equals the prescribed word.",
+      "definitions": "The target represents permutations by Equiv.Perm (Fin n). Increasing position order, strict adjacent comparisons, the one-based label shift, and cardinality of the exact list fiber realize the source count.",
+      "hypotheses": "The word is fixed, finite, and has pairwise distinct positive labels. The selected interpretation begins at size one and includes the empty word.",
+      "reviewer": "site-review-2Chz8ktTiuoi2_MOEwrOnVI-ojJShVyNa9G0dZPUyhI",
+      "scope": "The positive-size convention is explicit in the frozen statement. Section 1 equation (1) uses a₀ for its general definition. With the empty word allowed at size zero there is a separate negative answer, and with nonempty words the zero-size convention has a positive answer.",
+      "source_statement": "Section 8.2 of arXiv:2408.02782v2 defines Pinₙ(σ) and pinₙ(σ) on printed page 34. Question 8.6(b) asks on page 35 if the latter sequence is log-concave."
+    },
+    "dependencies": "The target uses Mathlib permutation and cardinality definitions. The proof was verified on the exact frozen Target.lean with Lean 4.35.0 and the fixed Mathlib revision. Its axiom closure is propext, Classical.choice, Quot.sound.",
+    "domains": "Natural sizes and centers model the stated positive integers. Fin n models the finite positions and values. List ℕ with Nodup and positive members models the paper’s word.",
+    "nonvacuity": "The empty word qualifies and is attained at every positive size. The word [3] qualifies and is attained at size three.",
+    "preparer": "site-publication-a2911b5e39c5bb3d9f36bc927843432d7a7cebbd",
+    "reviewer": "site-review-2Chz8ktTiuoi2_MOEwrOnVI-ojJShVyNa9G0dZPUyhI",
+    "source_sha256": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f",
+    "target_digest": "9902d3c2d12a60ca7b26e38a22cc87032a557ef6f370595afbe1ec016f6ace98"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jinting Liang",
+      "Bruce E. Sagan"
+    ],
+    "locator": "§8.2, Question 8.6(b), printed p. 35, with the definition of the ordered pinnacle class on p. 34. Positive-size interpretation of arXiv:2408.02782v2.",
+    "path": "README.md",
+    "prior_credit": "Liang and Sagan pose Question 8.6(b). The introduction defines log-concavity for a sequence beginning at a₀, and the question leaves the indexing convention implicit. TrureTuring's positive_logConcave proves the positive-size interpretation for every word, including the empty word. Its nonempty_logConcave also proves the inequality at centre 1 for nonempty words. The empty word has counts 1, 1 and 2 at sizes 0, 1 and 2, respectively.",
+    "revision": "a2911b5e39c5bb3d9f36bc927843432d7a7cebbd",
+    "sha256": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f"
+  },
+  "source_digest": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f",
+  "sources": {
+    "README.md": {
+      "sha256": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- An internal position whose two neighbours have smaller values. -/\nprivate def LiangSaganQ86b.IsPeak {n : ℕ} (π : Equiv.Perm (Fin n)) (j : Fin n) : Prop :=\n  ∃ l r : Fin n, l.val + 1 = j.val ∧ j.val + 1 = r.val ∧ π l < π j ∧ π r < π j\n\n/-- The pinnacle values in increasing order of position. -/\nnoncomputable def LiangSaganQ86b.pinnacleWord {n : ℕ} (π : Equiv.Perm (Fin n)) :\n    List (Fin n) := by\n  classical\n  exact ((List.finRange n).filter fun j => decide (LiangSaganQ86b.IsPeak π j)).map π\n\n/-- The number of permutations with ordered pinnacle word `σ` in one-based labels. -/\nnoncomputable def LiangSaganQ86b.pin (n : ℕ) (σ : List ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) // (LiangSaganQ86b.pinnacleWord π).map\n    (fun v => v.val + 1) = σ}\n\n/-- Question 8.6(b) for the sequence starting at size one, including the empty word. -/\ndef wishpool_target_prop : Prop :=\n  ∀ σ : List ℕ, σ.Nodup → (∀ a ∈ σ, 0 < a) →\n    ∀ m : ℕ, 2 ≤ m →\n      LiangSaganQ86b.pin (m - 1) σ * LiangSaganQ86b.pin (m + 1) σ ≤\n        LiangSaganQ86b.pin m σ ^ 2\n",
+    "state": "preparing",
+    "target_digest": "9902d3c2d12a60ca7b26e38a22cc87032a557ef6f370595afbe1ec016f6ace98"
+  },
+  "target_id": "proposition"
+}
