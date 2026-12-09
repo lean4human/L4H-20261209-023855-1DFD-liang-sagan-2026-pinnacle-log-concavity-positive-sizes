@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Endpoints have no pair of neighbors in Fin n. Every permutation at sizes one and two has the empty pinnacle word.",
+      "clause": "internal-pinnacle",
+      "conclusion": "The map of the filtered positions retains the pinnacle values in position order.",
+      "definitions": "Fin n models positions and values with zero-based indices. The paper labels each value v by v.val + 1.",
+      "dependencies": "Equiv.Perm and List.finRange supply the permutation and the ordered list of positions.",
+      "hypotheses": "Both adjacency equalities and both strict value comparisons are required.",
+      "nonvacuity": "The permutation 1,3,2 has one internal pinnacle, whose paper label is 3.",
+      "quantifiers": "For each permutation at the relevant size and each position, its two adjacent positions must exist and satisfy strict inequalities.",
+      "scope_and_credit": "Liang and Sagan distinguish pinnacle values from peak positions in Section 8.2, page 34. Rusu and Tenner study admissible orders of these values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unattainable word yields an empty subtype of cardinality zero. The empty word satisfies both word hypotheses.",
+      "clause": "fixed-word-count",
+      "conclusion": "A permutation contributes exactly when its one-based pinnacle word is σ.",
+      "definitions": "The natural cardinality of the permutation subtype is the paper’s pinₙ(σ). Equality of lists matches both the values and their order.",
+      "dependencies": "Nat.card counts the finite subtype of permutations of Fin n. The count is definitionally equal to the fixed TrureTuring count.",
+      "hypotheses": "The paper specifies distinct positive labels. The target makes these conditions explicit using Nodup and membership positivity.",
+      "nonvacuity": "For the empty word the counts at sizes one and two are 1 and 2. The word [3] occurs at size three.",
+      "quantifiers": "A single word σ is fixed before the size varies. The counting subtype is defined at each size.",
+      "scope_and_credit": "This is the ordered class defined on page 34 of arXiv:2408.02782v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested triple has sizes 1, 2, 3. If size zero is included as well, the empty word fails the extra center m = 1 with counts 1, 1, 2.",
+      "clause": "positive-size-inequality",
+      "conclusion": "The product of the two neighboring counts is at most the square of the middle count.",
+      "definitions": "All three terms use the same ordered-word count. On these centers natural subtraction agrees with integer subtraction.",
+      "dependencies": "The frozen target imports Mathlib. The independently compiled proof invokes positive_logConcave at fixed TrureTuring commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "hypotheses": "The distinctness and positivity constraints apply only to the word. No attainability or nonempty-word hypothesis is imposed.",
+      "nonvacuity": "At the first tested center the empty word has counts 1, 2, 4 and attains equality.",
+      "quantifiers": "Every finite list of distinct positive integers is tested at every natural center m ≥ 2. These are exactly the specified integer centers.",
+      "scope_and_credit": "Liang and Sagan leave the lower indexing convention implicit in v2 Question 8.6(b). This entry explicitly adopts positive sizes with the empty word included.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab3f2969e218fc30bb63859b345691447a7107fb65b011ba6edf0419dd2e669f",
+  "repository": "lean4human/L4H-20261209-023855-1DFD-liang-sagan-2026-pinnacle-log-concavity-positive-sizes",
+  "reviewer_operation": "site-review-2Chz8ktTiuoi2_MOEwrOnVI-ojJShVyNa9G0dZPUyhI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed two-page passage specifies the ordered class and its cardinality and asks the log-concavity question. The three anchors cover the pinnacle predicate, the prescribed ordered class, and the adjacent inequalities. The frozen text preserves the distinct positive label domain, includes the empty word, and states explicitly that the starting size is one. The separate middle-order question in part (a) has a different conclusion. The neighboring zero-start entry tests one extra center and has an independently verified counterexample there.",
+  "source_digest": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f",
+  "target_id": "proposition"
+}
