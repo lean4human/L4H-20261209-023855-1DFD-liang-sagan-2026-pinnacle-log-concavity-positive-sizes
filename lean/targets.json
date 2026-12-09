@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023855-1DFD-liang-sagan-2026-pinnacle-log-concavity-positive-sizes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $S_n$ be the set of permutations of $[n]=\\{1,\\ldots,n\\}$. A pinnacle of $\\pi\\in S_n$ is the value $\\pi_j$ at an internal position $1<j<n$ with $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$.\n\nFix a finite word $\\sigma$ of pairwise distinct positive integers, allowing the empty word. Let $a_n$ be the number of permutations in $S_n$ whose pinnacle values, read from left to right, form exactly $\\sigma$.\n\nIs $(a_n)_{n\\ge 1}$ log-concave for every such $\\sigma$? Equivalently, does\n$$\na_{m-1}a_{m+1}\\le a_m^2\n$$\nhold for every integer $m\\ge 2$?",
+          "title": "Liang–Sagan Question 8.6(b) on log-concavity of ordered pinnacle counts for positive sizes",
+          "value": "This inequality controls adjacent counts of permutations with a fixed left-to-right sequence of pinnacle values. It applies uniformly across positive sizes, even before the prescribed word first occurs."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $S_n$ 为 $[n]=\\{1,\\ldots,n\\}$ 的全排列集合。若 $1<j<n$ 且 $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$，则称 $\\pi\\in S_n$ 在位置 $j$ 的值 $\\pi_j$ 为一个峰值。\n\n固定一个由互异正整数组成的有限字 $\\sigma$，允许取空字。令 $a_n$ 为 $S_n$ 中从左到右读出的峰值恰好组成 $\\sigma$ 的排列数。\n\n对每个这样的 $\\sigma$，数列 $(a_n)_{n\\ge 1}$ 是否对数凹？等价地，对每个整数 $m\\ge 2$，是否有\n$$\na_{m-1}a_{m+1}\\le a_m^2\n$$\n成立？",
+          "title": "Liang–Sagan 问题 8.6(b) 中正尺寸有序峰值计数的对数凹性",
+          "value": "该不等式约束固定峰值顺序的排列在相邻尺寸上的计数，也涵盖给定的峰值字尚未出现的尺寸。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinting Liang",
+          "Bruce E. Sagan"
+        ],
+        "locator": "§8.2, Question 8.6(b), printed p. 35, with the definition of the ordered pinnacle class on p. 34. Positive-size interpretation of arXiv:2408.02782v2.",
+        "path": "README.md",
+        "prior_credit": "Liang and Sagan pose Question 8.6(b). The introduction defines log-concavity for a sequence beginning at a₀, and the question leaves the indexing convention implicit. TrureTuring's positive_logConcave proves the positive-size interpretation for every word, including the empty word. Its nonempty_logConcave also proves the inequality at centre 1 for nonempty words. The empty word has counts 1, 1 and 2 at sizes 0, 1 and 2, respectively.",
+        "revision": "a2911b5e39c5bb3d9f36bc927843432d7a7cebbd",
+        "sha256": "ea17bbdf82ba2552ed79c4a67f9a88215308e1c3d6b63124a92c1d906ff8981f"
+      },
+      "state": "preparing",
+      "target_digest": "9902d3c2d12a60ca7b26e38a22cc87032a557ef6f370595afbe1ec016f6ace98"
+    }
+  }
 }
